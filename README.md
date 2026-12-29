@@ -192,3 +192,63 @@ Thanks to everyone who has contributed. Want to help? [Start here](CONTRIBUTING.
 <a href="https://github.com/pierridotite/mobile-agent-testers/graphs/contributors"><img src="https://contrib.rocks/image?repo=pierridotite/mobile-agent-testers" alt="Contributors" /></a>
 
 Made by Pierre Raffalli · [LinkedIn](https://www.linkedin.com/in/pierre-raffalli/) · [GitHub](https://github.com/pierridotite) · MIT license
+
+
+---
+
+## This repo: Ahmed's setup (Wajha / vidgrab)
+
+This copy is configured for [AhmedDevX/vidgrab](https://github.com/AhmedDevX/vidgrab)
+(the app "Wajha"). The workflow defaults already point at it, so one command
+runs a test:
+
+```bash
+gh workflow run agent-testers.yml                       # layla, the default persona
+gh workflow run agent-testers.yml -f android_personas=malik   # another phone
+```
+
+Defaults in `.github/workflows/agent-testers.yml`:
+
+| Input | Value | Why |
+|---|---|---|
+| `source_repo` | `AhmedDevX/vidgrab` | the app under test (public, so no token needed) |
+| `app_dir` | `android` | the Gradle project, with `gradlew` in it |
+| `app_id` | `com.vidgrab.app` | `applicationId` in `android/app/build.gradle.kts` |
+| `android_personas` | `layla` | **one persona per run** (see below) |
+| `ios_personas` / `web_personas` | `none` | the app is Android only |
+| `model` | `gemini:gemini-3.5-flash-lite` | free tier, key in the `GEMINI_API_KEY` secret |
+| `brief` | `briefs/quick.md` | about 20 actions, so a session fits the free tier |
+| `android_build` + `apk_path` | see the file | release variant for x86_64 (see below) |
+
+### Why one persona per run
+
+The Gemini free tier allows 15 requests per minute per model. Two agents in
+parallel burst past that, and Gemini CLI stops the session on the 429 instead of
+waiting, so the report is cut short. One persona stays under the limit and the
+run costs nothing. The limit is per minute, not per day, so the next run can go
+whenever.
+
+`gemini-3.8-flash` is not usable on the free tier here: its daily quota ran out
+after a few requests. `gemini-3.5-flash-lite` is the model that works.
+
+### Why the build command is custom
+
+`android/gradlew` is committed without the executable bit, so the automatic
+build fails looking for `./gradlew`. The custom command runs `chmod +x gradlew`
+first, then builds the **release** variant with only the x86_64 ABI: the release
+APKs on GitHub are arm64 and armv7 only, so they cannot install on the
+emulator, and the universal APK is about 240 MB.
+
+### Reports
+
+Results are encrypted on the runner. Download and decrypt them on the machine
+that holds the private key:
+
+```bash
+bash scripts/collect.sh <run_id> /path/to/<owner>_<repo>.pem runs/<run_id>
+```
+
+The private key for this repo is kept outside the repository (never commit it).
+The `ARTIFACT_PASSPHRASE` secret and `results_public.pem` are already set up.
+
+First findings: [docs/runs/2026-12-30-wajha.md](docs/runs/2026-12-30-wajha.md).
