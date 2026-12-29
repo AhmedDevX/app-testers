@@ -49,7 +49,7 @@ on:
         default: "AhmedDevX/vidgrab"
       ref:
         description: Branch, tag or full SHA of the app repo (empty = default branch)
-        default: ""
+        default: "v1.6.60"
       brief:
         description: Agent brief file
         default: "briefs/quick.md"

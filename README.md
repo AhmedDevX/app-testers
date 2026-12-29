@@ -218,6 +218,7 @@ Defaults in `.github/workflows/agent-testers.yml`:
 | `ios_personas` / `web_personas` | `none` | the app is Android only |
 | `model` | `gemini:gemini-3.5-flash-lite` | free tier, key in the `GEMINI_API_KEY` secret |
 | `brief` | `briefs/quick.md` | about 20 actions, so a session fits the free tier |
+| `ref` | `v1.6.60` | the release tag being tested: `main` is older than the shipped tags and its release build crashes (see docs/runs/2026-12-30-wajha.md). Change it when a new version ships |
 | `android_build` + `apk_path` | see the file | release variant for x86_64 (see below) |
 
 ### Why one persona per run
