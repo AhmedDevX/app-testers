@@ -28,6 +28,10 @@ iOS
 - Before you report that a setting does nothing, leave the screen, open it again
   and look.
 - Write everything under `results/`. Nothing else.
+- **Write `results/<persona>/report.md` and `findings.json` after your first
+  8-10 actions, with what you have so far, then keep updating them.** The model
+  quota can end the session without warning; an early report still leaves the
+  findings, an empty folder leaves nothing.
 
 ## What to check, in this order
 1. First launch: what is the first screen? Can a new user get past it without

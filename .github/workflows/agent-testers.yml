@@ -31,7 +31,7 @@ on:
         default: auto
       android_build:
         description: "Custom Android build command or prebuilt download (optional, then set apk_path)"
-        default: "chmod +x gradlew && ./gradlew assembleRelease --build-cache -Dorg.gradle.jvmargs='-Xmx4g -XX:MaxMetaspaceSize=512m' -PvidgrabAbis=x86_64 -PvidgrabUniversal=false && cp $(find app/build/outputs/apk/release -name '*.apk' | head -1) /tmp/app.apk"
+        default: "chmod +x gradlew && ./gradlew assembleRelease --build-cache -Dorg.gradle.jvmargs='-Xmx4g -XX:MaxMetaspaceSize=512m' -PvidgrabAbis=x86_64 -PvidgrabUniversal=false -PvidgrabVersionName=v1.6.60 -PvidgrabVersionCode=10660 && cp $(find app/build/outputs/apk/release -name '*.apk' | head -1) /tmp/app.apk"
       apk_path:
         description: Path of the .apk produced by android_build
         default: "/tmp/app.apk"
